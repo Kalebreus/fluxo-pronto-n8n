@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Aprenda a importar, adaptar e testar workflows do n8n com um laboratório de automação."
+    />
+    <title>Fluxo Pronto | Laboratório n8n</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#">◆ Fluxo Pronto</a>
+        <nav aria-label="Menu">
+          <a href="#laboratorio">Laboratório</a><a href="#aula">Aula</a
+          ><a href="#referencias">Referências</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div>
+          <p class="eyebrow">LABORATÓRIO DE AUTOMAÇÃO · n8n</p>
+          <h1>
+            Comece com um<br />
+            <em>fluxo pronto.</em>
+          </h1>
+          <p class="intro">
+            Criar uma automação do zero exige mapear a lógica, testar conexões e
+            corrigir erros. O catálogo do n8n reúne milhares de modelos da
+            comunidade que tu podes explorar e adaptar.
+          </p>
+          <div class="actions">
+            <a class="button" href="#laboratorio">Testar o laboratório</a
+            ><a class="secondary" href="https://n8n.io/workflows/"
+              >Explorar catálogo oficial</a
+            >
+          </div>
+        </div>
+        <div class="diagram" aria-label="Fluxo da demonstração">
+          <p class="eyebrow">DO FORMULÁRIO À RESPOSTA</p>
+          <ol>
+            <li>
+              <span>01</span>
+              <div>
+                <strong>Webhook</strong
+                ><small>Recebe área e objetivo via HTTP</small>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <strong>Code</strong
+                ><small>Valida e seleciona uma trilha</small>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <strong>Respond to Webhook</strong
+                ><small>Devolve JSON e código HTTP</small>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="wrap section" id="laboratorio">
+        <p class="eyebrow">PRÁTICA</p>
+        <h2>Encontre teu próximo fluxo</h2>
+        <p class="section-copy">
+          Escolhe uma área e descreve um objetivo fictício. A área determina a
+          trilha, e o objetivo aparece na resposta para mostrar o caminho dos
+          dados.
+        </p>
+        <div class="lab">
+          <form id="form">
+            <label for="area">Área</label
+            ><select id="area" name="area">
+              <option value="marketing">Marketing</option>
+              <option value="ia">Agentes de IA</option>
+              <option value="negocios">Processos de negócios</option>
+              <option value="engenharia">Engenharia</option>
+            </select>
+            <label for="objective">Objetivo</label
+            ><textarea
+              id="objective"
+              name="objective"
+              maxlength="240"
+              minlength="10"
+              required
+              placeholder="Ex.: Quero organizar os contatos de uma campanha."
+            ></textarea>
+            <label class="mode"
+              ><input type="checkbox" id="live" disabled /> Executar no
+              n8n</label
+            >
+            <p class="hint" id="mode-hint">
+              Modo simulado. Para usar o n8n, consulta as instruções de execução
+              local.
+            </p>
+            <button class="button" type="submit">Gerar trilha</button>
+          </form>
+          <div class="result">
+            <p class="eyebrow">RESPOSTA DO WORKFLOW</p>
+            <p id="status" role="status">
+              A resposta vai aparecer aqui depois do envio.
+            </p>
+            <div id="answer" hidden>
+              <h3 id="title"></h3>
+              <p id="received"></p>
+              <a id="template">Ver modelo no catálogo</a>
+              <details>
+                <summary>Inspecionar JSON</summary>
+                <pre id="json"></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="aula">
+        <p class="eyebrow">DO AVANÇADO AO BÁSICO</p>
+        <h2>Entende o que acabou de rodar</h2>
+        <div class="lessons">
+          <details open>
+            <summary>Avançado · Testa o caminho completo</summary>
+            <p>
+              Envia o formulário e abre o JSON. Na execução real, compara a aba
+              Executions do n8n com a resposta no site. Um envio válido recebe
+              HTTP 200. Um objetivo inválido enviado diretamente ao webhook
+              recebe HTTP 400.
+            </p>
+          </details>
+          <details>
+            <summary>Intermediário · Importa e adapta um modelo</summary>
+            <p>
+              Baixa o JSON abaixo. No editor do n8n, cria um workflow e escolhe
+              Import from File no menu. Abre o nó Code, muda o título de uma
+              trilha e executa novamente. Num modelo do catálogo, confere a
+              entrada esperada, as credenciais e as ações de cada nó antes de
+              publicar. Alguns modelos usam serviços que exigem conta ou
+              cobrança própria.
+            </p>
+            <a href="./workflows/trilhas.json" download
+              >Baixar workflow de aula (.json)</a
+            >
+          </details>
+          <details>
+            <summary>Básico · Reconhece as peças do workflow</summary>
+            <p>
+              Um workflow é uma sequência de nós conectados. O gatilho inicia a
+              execução. Neste exemplo, o gatilho é um webhook, um endereço que
+              recebe uma requisição HTTP. O nó Code processa os campos, e o
+              último nó devolve a resposta em JSON.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="wrap section" id="referencias">
+        <p class="eyebrow">PARA ESTUDAR</p>
+        <h2>Links e canais</h2>
+        <ul class="resources">
+          <li>
+            <a href="https://n8n.io/workflows/">Catálogo de workflows</a
+            ><span>Modelos da comunidade</span>
+          </li>
+          <li>
+            <a href="https://docs.n8n.io/workflows/export-import/"
+              >Importação e exportação</a
+            ><span>Documentação oficial do n8n</span>
+          </li>
+          <li>
+            <a
+              href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/"
+              >Nó Webhook</a
+            ><span>URLs de teste e produção</span>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@n8n-io">n8n no YouTube</a
+            ><span>Canal oficial em inglês</span>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/watch?v=grm-bzUJ1is"
+              >Sem Codar no YouTube</a
+            ><span>Curso de n8n em português</span>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@RenatoAsse"
+              >Renato Asse no YouTube</a
+            >
+            <span>Canal sobre automação e IA em português</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        Fluxo Pronto · Projeto de aula sobre automação com n8n
+      </div>
+    </footer>
+  </body>
+</html>

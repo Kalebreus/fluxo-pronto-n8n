@@ -1,0 +1,271 @@
+:root {
+  color-scheme: dark;
+  --bg: #101015;
+  --panel: #191921;
+  --line: #373540;
+  --text: #f7f2fb;
+  --muted: #c3bdcd;
+  --accent: #f4a5c5;
+  --ink: #22111b;
+  font-family: system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 72% 4%, #2b182b 0%, var(--bg) 44%);
+  color: var(--text);
+  line-height: 1.6;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.26em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.top {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 0.8rem;
+}
+.brand {
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: none;
+}
+nav,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+}
+nav a {
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding-block: clamp(3.7rem, 8vw, 7rem);
+}
+.eyebrow {
+  font-family: ui-monospace, monospace;
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  margin: 0 0 0.8rem;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.07;
+  margin: 0;
+  font-weight: 750;
+  letter-spacing: -0.055em;
+}
+h1 {
+  font-size: clamp(3rem, 7vw, 6.3rem);
+}
+h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: var(--accent);
+}
+h2 {
+  font-size: clamp(2rem, 4.5vw, 3.7rem);
+}
+h3 {
+  font-size: 1.7rem;
+}
+.intro,
+.section-copy {
+  color: var(--muted);
+  max-width: 57ch;
+  margin: 1.15rem 0 1.65rem;
+}
+.intro {
+  font-size: 1.13rem;
+}
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 750;
+  background: var(--accent);
+  color: var(--ink);
+  border: 0;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  padding: 0.75rem 1.15rem;
+  cursor: pointer;
+}
+.button:hover {
+  background: #ffc5db;
+}
+.button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.diagram,
+.lab,
+.lessons,
+.resources {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--panel);
+}
+.diagram {
+  padding: 1.4rem;
+}
+.diagram ol {
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+.diagram li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: #211e29;
+}
+.diagram li span {
+  color: var(--accent);
+  font-family: monospace;
+  font-size: 1rem;
+}
+.diagram small,
+.hint,
+.resources span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.section {
+  padding-block: 2.25rem 3.25rem;
+  scroll-margin-top: 1rem;
+}
+.lab {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+form,
+.result {
+  padding: clamp(1rem, 3vw, 2rem);
+  min-width: 0;
+}
+.result {
+  background: #14141c;
+  border-inline-start: 1px solid var(--line);
+}
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #625e70;
+  border-radius: 0.4rem;
+  background: #121219;
+  color: var(--text);
+  font: inherit;
+  margin-bottom: 1rem;
+}
+textarea {
+  display: block;
+  min-height: 6rem;
+  resize: vertical;
+}
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+input {
+  accent-color: var(--accent);
+}
+.hint {
+  margin: 0.2rem 0 1rem;
+}
+details {
+  padding: 1rem 1.2rem;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+details p {
+  color: var(--muted);
+  max-width: 72ch;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.result details {
+  padding: 1rem 0 0;
+}
+.lessons,
+.resources {
+  margin-top: 1.4rem;
+}
+.lessons details + details,
+.resources li + li {
+  border-top: 1px solid var(--line);
+}
+.resources {
+  list-style: none;
+  padding: 0;
+}
+.resources li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  flex-wrap: wrap;
+  padding: 0.8rem 1.2rem;
+}
+footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding-block: 1.5rem;
+}
+@media (max-width: 760px) {
+  .hero,
+  .lab {
+    grid-template-columns: 1fr;
+  }
+  .result {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+}

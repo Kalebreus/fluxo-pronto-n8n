@@ -1,0 +1,80 @@
+{
+  "name": "Fluxo Pronto · Recomendar trilha",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "212540ad-2168-4523-a8e3-529753821a24",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "aula-trilhas",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "9bcc974e-31ed-468f-aba2-ffa3db46ffeb",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Validar e sugerir trilha",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const trails = {\n  marketing: {\n    title: 'Monitoramento de avaliações de produtos',\n    url: 'https://n8n.io/workflows/11632-automated-product-review-monitoring-with-sentiment-analysis-via-decodo-gemini-and-telegram/',\n  },\n  ia: {\n    title: 'Primeiro agente de IA',\n    url: 'https://n8n.io/workflows/6270-build-your-first-ai-agent/',\n  },\n  negocios: {\n    title: 'Aprovação de pedidos antes da gravação',\n    url: 'https://n8n.io/workflows/23969-queue-and-approve-ai-extracted-order-requests-with-openai-before-writing/',\n  },\n  engenharia: {\n    title: 'Validação de entradas em um webhook JSON',\n    url: 'https://n8n.io/workflows/23957-validate-and-time-video-shot-briefs-with-a-json-webhook/',\n  },\n};\n\nfunction recommend(input) {\n  const area = input?.area;\n  const objective = typeof input?.objective === 'string' ? input.objective.trim() : '';\n  if (typeof area !== 'string' || !Object.hasOwn(trails, area)) {\n    return { ok: false, error: 'Escolhe uma área válida.' };\n  }\n  if (objective.length < 10 || objective.length > 240) {\n    return { ok: false, error: 'Escreve um objetivo com 10 a 240 caracteres.' };\n  }\n  return { ok: true, area, objective, ...trails[area] };\n}\n\nreturn [{ json: recommend($input.first().json.body) }];\n"
+      },
+      "id": "64245824-be1b-45fb-b26f-e9f3a3eb5e81",
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "name": "Responder ao site",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": "={{ $json.ok ? 200 : 400 }}"
+        }
+      },
+      "id": "b52f3c57-9126-4c83-a97c-591fe33ca606",
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validar e sugerir trilha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar e sugerir trilha": {
+      "main": [
+        [
+          {
+            "node": "Responder ao site",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
